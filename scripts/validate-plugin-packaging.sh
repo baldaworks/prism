@@ -144,8 +144,8 @@ expected_default_prompts = {
 
 expected_skill_inventory = {
     "prism": {
-        "namespaced": ["epic", "lifecycle", "story"],
-        "flat": ["prism-epic", "prism-lifecycle", "prism-story"],
+        "namespaced": ["epic", "feedback", "lifecycle", "story"],
+        "flat": ["prism-epic", "prism-feedback", "prism-lifecycle", "prism-story"],
     },
     "prism-callee": {
         "namespaced": ["lifecycle"],
@@ -333,7 +333,7 @@ def validate_opencode_package() -> None:
     record(registered.get("id") == plugin_name, "OpenCode plugin id is prism")
     skills = registered.get("registered", [])
     record(
-        [skill.get("id") for skill in skills] == ["prism-lifecycle", "prism-story", "prism-epic"],
+        [skill.get("id") for skill in skills] == ["prism-lifecycle", "prism-story", "prism-epic", "prism-feedback"],
         "OpenCode entrypoint registers the exact Prism skill inventory",
     )
     for skill in skills:

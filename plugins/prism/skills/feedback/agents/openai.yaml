@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prism Feedback"
+  short_description: "Collect feedback and create one new Prism Story"
+  default_prompt: "Use $prism:feedback to collect my feedback one item at a time and create one new Story when I am done."

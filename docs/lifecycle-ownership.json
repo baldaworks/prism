@@ -1,5 +1,5 @@
 {
-  "version": 23,
+  "version": 24,
   "interfaces": {
     "router": {
       "codex": "$prism:lifecycle",
@@ -15,6 +15,11 @@
       "codex": "$prism:epic",
       "claude": "/prism:epic",
       "flat": "/prism-epic"
+    },
+    "feedback": {
+      "codex": "$prism:feedback",
+      "claude": "/prism:feedback",
+      "flat": "/prism-feedback"
     }
   },
   "beads": {
@@ -138,6 +143,14 @@
         "delivery",
         "validation"
       ]
+    },
+    "feedback": {
+      "canonical": "plugins/prism/skills/feedback",
+      "flat": "plugins/prism/prefixed-skills/prism-feedback",
+      "owns": [
+        "feedback-collection",
+        "new-story-creation"
+      ]
     }
   },
   "apply_task_roles": {
@@ -177,7 +190,7 @@
     "aggregate_algorithm": "sha256 over sorted source path UTF-8, NUL, file bytes, NUL",
     "host_sources": {
       "mutation_policy": "digest-locked",
-      "aggregate_sha256": "a11ccf90e8fbb3ccef831bf02688d12dfd5346b3923c6e11166e6fa60229e788",
+      "aggregate_sha256": "83178041f7d9a9a2ee370acb7372d924dae8aae9db0126c9fccf0a9c67ec2fea",
       "sources": [
         {
           "path": "plugins/prism/skills/epic/SKILL.md",
@@ -210,6 +223,10 @@
         {
           "path": "plugins/prism/skills/epic/references/validation.md",
           "sha256": "d146ae8093658192dd0784a96902b927abd7d7aa5dcd68b0fe60c62ca49b6ddc"
+        },
+        {
+          "path": "plugins/prism/skills/feedback/SKILL.md",
+          "sha256": "fe855ecf3ac67d5f41305ada1421665afee20555d1f11a4172bdaddc3dbf5213"
         },
         {
           "path": "plugins/prism/skills/lifecycle/SKILL.md",

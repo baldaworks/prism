@@ -40,7 +40,7 @@ plugin_name = "prism"
 marketplace = json.loads(read(".agents/plugins/marketplace.json"))
 record([p.get("name") for p in marketplace.get("plugins", [])] == [plugin_name], "marketplace contains only its own plugin")
 record(marketplace.get("name") == plugin_name, "marketplace identity matches repository")
-for marker in ["$prism:lifecycle","$prism:story","$prism:epic","/prism-lifecycle","/prism-story","/prism-epic"]:
+for marker in ["$prism:lifecycle","$prism:story","$prism:epic","$prism:feedback","/prism:feedback","/prism-feedback","/prism-lifecycle","/prism-story","/prism-epic"]:
     record(marker in readme, f"README documents public entrypoint {marker}")
 record(f"${plugin_name}:lifecycle Add CSV export to the report page." in readme, f"README shows a free-form request for ${plugin_name}:lifecycle")
 story_example = "$prism:story Add CSV export to the report page."

@@ -257,4 +257,31 @@ assert scope_revision["preserve_completed_children"] is True
 print("PASS: material scope revisions renew approval while implementation details remain in Apply")
 PY
 
+# A completed Feedback round must create a fresh Story even when Story's
+# normal entry would resume the sole open one.
+(
+  cd "$fixture_dir"
+  existing=$(bd create "Existing Story" --type=story --labels=prism,phase:story:apply,human:approved --silent)
+  title='Improve the report filters'
+  feedback='1. Keep "Status" aligned with Search.
+2. Сохранить текст `$query` при возврате.'
+  created=$(printf '%s' "$feedback" | bd create --title="$title" --type=story --priority=2 \
+    --labels=prism,phase:story:specify --body-file=- --silent)
+  stories=$(bd list --type=story --status=open --json)
+  python3 - "$stories" "$existing" "$created" "$title" "$feedback" <<'PY'
+import json
+import sys
+
+data, existing, created, title, feedback = sys.argv[1:]
+stories = {row["id"]: row for row in json.loads(data)}
+assert existing != created and set(stories) == {existing, created}
+assert set(stories[existing]["labels"]) == {"prism", "phase:story:apply", "human:approved"}
+story = stories[created]
+assert set(story["labels"]) == {"prism", "phase:story:specify"}
+assert story["title"] == title and story["description"] == feedback
+assert story["priority"] == 2
+print("PASS: Feedback creates a separate unapproved Story with the full multiline draft")
+PY
+)
+
 echo "PASS: lifecycle forward-contract fixtures"

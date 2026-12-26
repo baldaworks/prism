@@ -2,7 +2,7 @@
 
 ## Ownership and integrity
 
-`plugins/prism/` owns the router, Story and Epic skills. Canonical skills under
+`plugins/prism/` owns the router, Feedback, Story and Epic skills. Canonical skills under
 `skills/` and their `prefixed-skills/` counterparts are behavioral mirrors;
 update both when changing a lifecycle contract. The
 [ownership manifest](docs/lifecycle-ownership.json) records the checked sources

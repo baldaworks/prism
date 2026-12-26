@@ -18,6 +18,11 @@ $prism:story Add CSV export to the report page.
 Describe the outcome you want, refine the plan when asked, and approve it when
 ready. Prism then implements, reviews and verifies the change.
 
+To gather observations first, start with `$prism:feedback` and send one or
+more points per message. Correct or withdraw earlier points as you go.
+When you say “that's all”, Prism creates one new Story with the remaining
+feedback and gives you its ID. Continue with `$prism:story <id>` when ready.
+
 For a larger initiative, use `prism:epic`. If you want Prism to select the
 workflow, use the router:
 
@@ -29,6 +34,7 @@ $prism:lifecycle Add CSV export to the report page.
 | --- | --- | --- | --- |
 | lifecycle | `$prism:lifecycle` | `/prism:lifecycle` | `/prism-lifecycle` |
 | story | `$prism:story` | `/prism:story` | `/prism-story` |
+| feedback | `$prism:feedback` | `/prism:feedback` | `/prism-feedback` |
 | epic | `$prism:epic` | `/prism:epic` | `/prism-epic` |
 
 ## Requirements
@@ -84,8 +90,8 @@ Requires OpenCode 2.x. Install Prism from the Git repository:
 opencode plugin add 'github:baldaworks/prism#main'
 ```
 
-Invoke `/prism-lifecycle`, `/prism-story`, or `/prism-epic`. The package
-registers the bundled skills and keeps their supporting references available.
+Invoke `/prism-lifecycle`, `/prism-story`, `/prism-feedback`, or `/prism-epic`.
+The package registers the bundled skills and their supporting references.
 
 ### Agent Plugins 1.0.0
 

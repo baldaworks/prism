@@ -78,7 +78,7 @@ def normalized_markdown(text: str, canonical_name: str, flat_name: str, surface:
     if surface == "router":
         text = text.replace("../story/SKILL.md", "../prism-story/SKILL.md")
         text = text.replace("../epic/SKILL.md", "../prism-epic/SKILL.md")
-    if surface == "epic":
+    if surface in {"epic", "feedback"}:
         text = text.replace("../story/SKILL.md", "../prism-story/SKILL.md")
         text = text.replace("../../story/SKILL.md", "../../prism-story/SKILL.md")
     return text
@@ -91,9 +91,10 @@ def normalized_contract(text: str) -> str:
 mapping_path = root / "docs/lifecycle-ownership.json"
 record(mapping_path.is_file(), "lifecycle ownership mapping exists")
 mapping = load_json(mapping_path)
-record(mapping.get("version") == 23, "ownership schema version is 23")
+record(mapping.get("version") == 24, "ownership schema version is 24")
 
 expected_interfaces = {
+    "feedback": {"codex": "$prism:feedback", "claude": "/prism:feedback", "flat": "/prism-feedback"},
     "router": {"codex": "$prism:lifecycle", "claude": "/prism:lifecycle", "flat": "/prism-lifecycle"},
     "story": {"codex": "$prism:story", "claude": "/prism:story", "flat": "/prism-story"},
     "epic": {"codex": "$prism:epic", "claude": "/prism:epic", "flat": "/prism-epic"},
@@ -196,6 +197,7 @@ for key in ["one_child_can_pass", "more_than_twelve_can_pass", "incomplete_graph
 
 ownership = mapping.get("surface_ownership", {})
 surface_specs = {
+    "feedback": ("feedback", "prism-feedback", "feedback", "prism-feedback"),
     "router": ("lifecycle", "prism-lifecycle", "lifecycle", "prism-lifecycle"),
     "story": ("story", "prism-story", "story", "prism-story"),
     "epic": ("epic", "prism-epic", "epic", "prism-epic"),

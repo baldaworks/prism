@@ -17,6 +17,11 @@ const skills = [
     name: "Prism Epic",
     description: "Run the full Prism Epic lifecycle in the current coding agent.",
   },
+  {
+    id: "prism-feedback",
+    name: "Prism Feedback",
+    description: "Collect feedback one turn at a time and create a new Prism Story when the user finishes.",
+  },
 ].map((skill) => ({
   ...skill,
   url: new URL(`../../plugins/prism/prefixed-skills/${skill.id}/SKILL.md`, import.meta.url),
